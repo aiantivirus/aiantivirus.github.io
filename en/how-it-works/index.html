@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How AI Antivirus works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Three processes with different rights, the path of a finding from sensor to human decision, and what the program deliberately does not do.">
+<link rel="canonical" href="https://aiantivirus.pages.dev/en/how-it-works/">
+<link rel="alternate" hreflang="ru" href="https://aiantivirus.pages.dev/ru/how-it-works/">
+<link rel="alternate" hreflang="en" href="https://aiantivirus.pages.dev/en/how-it-works/">
+<link rel="alternate" hreflang="x-default" href="https://aiantivirus.pages.dev/en/how-it-works/">
+<meta property="og:title" content="How AI Antivirus works">
+<meta property="og:description" content="Three processes with different rights, the path of a finding from sensor to human decision, and what the program deliberately does not do.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aiantivirus.pages.dev/en/how-it-works/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:site_name" content="AI Antivirus">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/en/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#101b33" stroke="#24365a" stroke-width="2"/><path d="M32 11l18 7v15c0 10.5-7.6 17.6-18 21-10.4-3.4-18-10.5-18-21V18z" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 32l6 6 11-12" fill="none" stroke="#3ecf8e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI Antivirus</span></a>
+  <nav aria-label="Sections">
+    <a href="/en/download/">Download</a><a href="/en/how-it-works/" aria-current="page">How it works</a><a href="/en/privacy/">Privacy</a>
+    <a class="hide-s" href="https://github.com/aiantivirus/ai-antivirus">Source code</a>
+    <span class="lang" role="group" aria-label="Language">
+      <a href="/ru/how-it-works/" data-lang="ru" lang="ru" hreflang="ru">Русский</a>
+      <a href="/en/how-it-works/" data-lang="en" lang="en" hreflang="en" aria-current="true">English</a>
+    </span>
+  </nav>
+</header>
+
+<main id="main">
+<article class="prose"><h1>How AI Antivirus works</h1>
+<p class="lead">A program with system rights has to be predictable. That is why it is split into three processes with different rights, and the decision always stays with a person.</p>
+<h2>Three processes</h2>
+<p>The one that sees everything touches nothing. The one that acts runs with ordinary user rights.</p>
+<figure class="diagram"><ol class="procs"><li class="proc"><span class="rights">system rights</span><b>Service</b><span>Runs from boot. It sees new files, program starts, PowerShell scripts and new autorun entries. It only watches and records.</span></li><li class="proc"><span class="rights">user rights</span><b>Window</b><span>It shows a finding, explains it and offers an action: quarantine, restore, stop a process.</span></li><li class="proc"><span class="rights">after a Windows prompt</span><b>Short elevated process</b><span>It does the few things that need administrator rights. It starts only after a Windows prompt. Protection cannot be weakened without that prompt.</span></li></ol><figcaption>Diagram: the service records findings, the window shows them and acts with user rights, and anything that needs administrator rights is done by a short separate process after a Windows prompt.</figcaption></figure>
+<h2>The path of a finding</h2>
+<p>Cheap checks go first. Expensive ones, the model included, come in only where they are needed.</p>
+<ol class="flow"><li><b>Sensor</b><span>The service notices an event: a new file, a program start, a PowerShell script, an autorun entry.</span></li><li><b>Cheap checks</b><span>Exclusions; known-threat hashes; signature and file location; rules; YARA.</span></li><li><b>Journal</b><span>The result is written to the journal. The service does this.</span></li><li><b>Window</b><span>The finding appears in the window with a plain description and action buttons.</span></li><li><b>AI explanation (optional)</b><span>If you turned on AI analysis, the model gets a digest and answers with text. Details are on the <a href="/en/privacy/">Privacy</a> page.</span></li><li><b>The person decides</b><span>You choose: quarantine, keep, restore from quarantine. Nothing is deleted without your decision.</span></li></ol>
+<h2>Three rules that do not change</h2>
+<div class="grid3"><div class="tile"><h3>Nothing is deleted without you</h3><p>Automation only does what can be undone: quarantine. Only a person can delete a file for good.</p></div><div class="tile"><h3>The model has no hands</h3><p>The AI reads a digest of the finding and answers with text. Ordinary code acts, by its own rules. The model can raise an alarm, but it cannot dismiss one.</p></div><div class="tile"><h3>Your data stays with you</h3><p>The program sends nothing out without your permission. You turn AI analysis of findings on and off.</p></div></div>
+<h2>What the program deliberately does not do</h2>
+<ul class="plain warn"><li><b>It does not replace Microsoft Defender.</b> It runs next to it as a second layer.</li><li><b>It deletes nothing on its own.</b> Automation moves a file to quarantine, from where it can be restored. Only a person can delete for good.</li><li><b>It does not block before launch yet.</b> A file is checked right after it appears or starts, not before.</li><li><b>It does not watch the network yet.</b> Real-time network watching is planned for the next version.</li></ul>
+<p>For the full description, see the <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/docs/PRODUCT.md">project documentation</a> on GitHub.</p>
+</article>
+</main>
+
+<footer>
+  <span>© 2026 AI Antivirus Team</span>
+  <a href="/en/download/">Download</a><a href="/en/how-it-works/">How it works</a><a href="/en/privacy/">Privacy</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/LICENSE">GPL-3.0 license</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus">Source code</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/CODE_SIGNING_POLICY.md">Code signing policy</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/issues">Report a problem</a>
+  <span class="foot-note">AI Antivirus is an independent open-source project. It is not affiliated with Microsoft and does not replace Microsoft Defender.</span>
+</footer>
+</div>
+<script src="/assets/site.js"></script>
+</body>
+</html>

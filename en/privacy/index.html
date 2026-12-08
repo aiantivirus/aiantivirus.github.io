@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy and data — AI Antivirus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What this website collects and what leaves your computer when you run AI Antivirus. Short, without legal wording.">
+<link rel="canonical" href="https://aiantivirus.pages.dev/en/privacy/">
+<link rel="alternate" hreflang="ru" href="https://aiantivirus.pages.dev/ru/privacy/">
+<link rel="alternate" hreflang="en" href="https://aiantivirus.pages.dev/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://aiantivirus.pages.dev/en/privacy/">
+<meta property="og:title" content="Privacy and data — AI Antivirus">
+<meta property="og:description" content="What this website collects and what leaves your computer when you run AI Antivirus. Short, without legal wording.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aiantivirus.pages.dev/en/privacy/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:site_name" content="AI Antivirus">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/en/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#101b33" stroke="#24365a" stroke-width="2"/><path d="M32 11l18 7v15c0 10.5-7.6 17.6-18 21-10.4-3.4-18-10.5-18-21V18z" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 32l6 6 11-12" fill="none" stroke="#3ecf8e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI Antivirus</span></a>
+  <nav aria-label="Sections">
+    <a href="/en/download/">Download</a><a href="/en/how-it-works/">How it works</a><a href="/en/privacy/" aria-current="page">Privacy</a>
+    <a class="hide-s" href="https://github.com/aiantivirus/ai-antivirus">Source code</a>
+    <span class="lang" role="group" aria-label="Language">
+      <a href="/ru/privacy/" data-lang="ru" lang="ru" hreflang="ru">Русский</a>
+      <a href="/en/privacy/" data-lang="en" lang="en" hreflang="en" aria-current="true">English</a>
+    </span>
+  </nav>
+</header>
+
+<main id="main">
+<article class="prose"><h1>Privacy and data</h1>
+<p class="lead">This text is current as of December 2026. It will be updated when the project gets accounts or a hosted AI service. Below are two separate parts: the website and the program.</p>
+<h2>Part 1. This website</h2>
+<ul class="plain"><li>The website has no accounts, no forms, no analytics and no advertising.</li><li>There are no third-party scripts, fonts or images: everything loads from the site itself.</li><li>The only cookie is <code>lang</code>. It stores the language you chose for one year. It is set only when you click the language switch, never on its own.</li><li>The site is hosted on Cloudflare Pages, with a copy on GitHub Pages. These providers process requests and keep their own server logs, as any host does. Their policies: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>.</li><li>The root address of the site on Cloudflare uses the country code of the request only to pick a language (Russian or English). We do not store it.</li></ul>
+<h2>Part 2. The program</h2>
+<ul class="plain"><li>By default the program sends nothing off your computer.</li><li>It downloads hash and rule bases from public sources. The list is in the <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/docs/PRODUCT.md">documentation</a>.</li><li>If you turn on AI analysis of findings, a digest of a finding goes to the model provider you configured: the file path, the rules that fired and up to 4000 characters of a script or command line.</li><li>Files themselves are never uploaded.</li><li>You can use a local model. Then nothing leaves the computer.</li><li>The program has no telemetry and no accounts.</li></ul>
+<p>For details, see the <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/docs/PRODUCT.md">program documentation</a> in the repository. If you find a difference between this text and what the program does, <a href="https://github.com/aiantivirus/ai-antivirus/issues">tell us</a>.</p>
+</article>
+</main>
+
+<footer>
+  <span>© 2026 AI Antivirus Team</span>
+  <a href="/en/download/">Download</a><a href="/en/how-it-works/">How it works</a><a href="/en/privacy/">Privacy</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/LICENSE">GPL-3.0 license</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus">Source code</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/CODE_SIGNING_POLICY.md">Code signing policy</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/issues">Report a problem</a>
+  <span class="foot-note">AI Antivirus is an independent open-source project. It is not affiliated with Microsoft and does not replace Microsoft Defender.</span>
+</footer>
+</div>
+<script src="/assets/site.js"></script>
+</body>
+</html>

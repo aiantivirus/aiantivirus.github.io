@@ -13,16 +13,19 @@
 <meta property="og:description" content="A home antivirus with AI for Windows 10 and 11. For every finding it says in plain words what happened, how bad it is and what to do.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aiantivirus.pages.dev/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:site_name" content="AI Antivirus">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top">
   <a class="brand" href="/en/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#101b33" stroke="#24365a" stroke-width="2"/><path d="M32 11l18 7v15c0 10.5-7.6 17.6-18 21-10.4-3.4-18-10.5-18-21V18z" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 32l6 6 11-12" fill="none" stroke="#3ecf8e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI Antivirus</span></a>
   <nav aria-label="Sections">
-    <a class="hide-s" href="#how">How it works</a>
-    <a class="hide-s" href="#privacy">Your data</a>
+    <a href="/en/download/">Download</a><a href="/en/how-it-works/">How it works</a><a href="/en/privacy/">Privacy</a>
     <a class="hide-s" href="https://github.com/aiantivirus/ai-antivirus">Source code</a>
     <span class="lang" role="group" aria-label="Language">
       <a href="/ru/" data-lang="ru" lang="ru" hreflang="ru">Русский</a>
@@ -31,7 +34,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
 <div class="hero">
   <div>
     <span class="badge">Beta 0.2.17 · open source</span>
@@ -39,9 +42,9 @@
     <p class="lead">A regular antivirus says “dangerous” or “not dangerous”. AI Antivirus answers three questions: what happened, how bad it is, and what to do. In plain words, with a button under the answer.</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/aiantivirus/ai-antivirus">Source code on GitHub</a>
-      <a class="btn" href="#how">How it works</a>
+      <a class="btn" href="/en/download/">How to get the program</a>
     </div>
-    <p class="note">There is no one-file installer yet: a signed release is in the works. Today you can build the program from source. To catch the release, click Watch → Releases in the repository.</p>
+    <p class="note">There is no one-file installer yet: a signed release is in the works. Today you can build the program from source. To catch the release, click Watch → Custom → Releases in the repository.</p>
   </div>
   <div class="card" role="img" aria-label="Suspicious file in Downloads: Your browser downloaded a program that pretends to be a PDF document: the file has a double extension. Risk 8 of 10. This is a common way to hide malware. The file has not been run. Move it to quarantine. If that turns out to be a mistake, one button puts the file back.">
     <div class="card-head"><span class="dot"></span><span class="card-title">Suspicious file in Downloads</span></div>
@@ -61,20 +64,22 @@
 
 <section id="how">
   <h2>How it works</h2>
-  <p class="sub">Two programs with different rights. The one that sees everything touches nothing. The one that acts runs with your rights, when you click.</p>
+  <p class="sub">Three processes with different rights. The one that sees everything touches nothing. The one that acts runs with your rights, when you click.</p>
   <div class="grid3"><div class="tile"><div class="num">1</div><h3>The service watches</h3><p>It runs as the system from boot. It sees new files, program starts, PowerShell scripts and new autorun entries. It only records.</p></div><div class="tile"><div class="num">2</div><h3>The window shows and acts</h3><p>It shows a finding, explains it and offers an action: quarantine, restore, stop a process. All with ordinary user rights.</p></div><div class="tile"><div class="num">3</div><h3>Windows confirms</h3><p>Anything that needs administrator rights is done by a short separate process after a Windows prompt. Protection cannot be weakened without that prompt.</p></div></div>
+  <p class="more"><a href="/en/how-it-works/">Read more: how it works</a></p>
 </section>
 
 <section>
   <h2>What the beta already does</h2>
   <ul class="plain"><li><b>Real-time watching</b> — new files, program starts, PowerShell scripts, autoruns</li><li><b>File checks</b> — known-threat hashes, signatures, rules and YARA</li><li><b>Quarantine with restore</b> — and autorun repair, also reversible</li><li><b>AI analysis of a finding</b> — on the Explain button, or automatically for suspicious items</li><li><b>Works next to Microsoft Defender</b> — a second layer, not a replacement</li></ul>
-  <h2 style="margin-top:40px">What is not there yet</h2>
+  <h2 class="gap">What is not there yet</h2>
   <ul class="plain warn"><li><b>An installer and code signing</b> — in progress; until then, build from source</li><li><b>An English interface</b> — the program itself is in Russian for now</li><li><b>Blocking before launch</b> — a file is checked right after it appears or starts, not before</li><li><b>Real-time network watching</b> — planned for the next version</li></ul>
 </section>
 
 <section id="privacy">
   <h2>What leaves your computer</h2>
   <p class="sub">By default, nothing. If you turn on AI analysis, the model receives a digest: the file path, the rules that fired and up to 4000 characters of the script text or command line. Files themselves are never sent. You can connect a local model, and then nothing leaves the machine at all.</p>
+  <p class="more"><a href="/en/privacy/">Read more: privacy</a></p>
 </section>
 
 <section id="build">
@@ -84,16 +89,18 @@
 cd ai-antivirus
 python -m unittest discover -s tests
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1</code></pre>
+  <p class="more"><a href="/en/download/">Read more: download</a></p>
 </section>
 </main>
 
 <footer>
   <span>© 2026 AI Antivirus Team</span>
+  <a href="/en/download/">Download</a><a href="/en/how-it-works/">How it works</a><a href="/en/privacy/">Privacy</a>
   <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/LICENSE">GPL-3.0 license</a>
   <a href="https://github.com/aiantivirus/ai-antivirus">Source code</a>
   <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/CODE_SIGNING_POLICY.md">Code signing policy</a>
   <a href="https://github.com/aiantivirus/ai-antivirus/issues">Report a problem</a>
-  <span style="flex-basis:100%">AI Antivirus is an independent open-source project. It is not affiliated with Microsoft and does not replace Microsoft Defender.</span>
+  <span class="foot-note">AI Antivirus is an independent open-source project. It is not affiliated with Microsoft and does not replace Microsoft Defender.</span>
 </footer>
 </div>
 <script src="/assets/site.js"></script>

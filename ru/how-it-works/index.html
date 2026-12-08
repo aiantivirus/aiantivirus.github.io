@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как устроен AI Antivirus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Три процесса с разными правами, путь находки от датчика до решения человека и то, чего программа намеренно не делает.">
+<link rel="canonical" href="https://aiantivirus.pages.dev/ru/how-it-works/">
+<link rel="alternate" hreflang="ru" href="https://aiantivirus.pages.dev/ru/how-it-works/">
+<link rel="alternate" hreflang="en" href="https://aiantivirus.pages.dev/en/how-it-works/">
+<link rel="alternate" hreflang="x-default" href="https://aiantivirus.pages.dev/en/how-it-works/">
+<meta property="og:title" content="Как устроен AI Antivirus">
+<meta property="og:description" content="Три процесса с разными правами, путь находки от датчика до решения человека и то, чего программа намеренно не делает.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aiantivirus.pages.dev/ru/how-it-works/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="AI Antivirus">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/ru/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#101b33" stroke="#24365a" stroke-width="2"/><path d="M32 11l18 7v15c0 10.5-7.6 17.6-18 21-10.4-3.4-18-10.5-18-21V18z" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 32l6 6 11-12" fill="none" stroke="#3ecf8e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI Antivirus</span></a>
+  <nav aria-label="Разделы">
+    <a href="/ru/download/">Скачать</a><a href="/ru/how-it-works/" aria-current="page">Как устроено</a><a href="/ru/privacy/">Данные</a>
+    <a class="hide-s" href="https://github.com/aiantivirus/ai-antivirus">Исходный код</a>
+    <span class="lang" role="group" aria-label="Language">
+      <a href="/ru/how-it-works/" data-lang="ru" lang="ru" hreflang="ru" aria-current="true">Русский</a>
+      <a href="/en/how-it-works/" data-lang="en" lang="en" hreflang="en">English</a>
+    </span>
+  </nav>
+</header>
+
+<main id="main">
+<article class="prose"><h1>Как устроен AI Antivirus</h1>
+<p class="lead">Программа с правами системы должна быть предсказуемой. Поэтому она разбита на три процесса с разными правами, а решение всегда остаётся за человеком.</p>
+<h2>Три процесса</h2>
+<p>Тот, кто видит всё, ничего не трогает. Тот, кто действует, работает с правами обычного пользователя.</p>
+<figure class="diagram"><ol class="procs"><li class="proc"><span class="rights">права системы</span><b>Служба</b><span>Работает с загрузки компьютера. Видит новые файлы, запуски программ, скрипты PowerShell и новые записи автозагрузки. Только наблюдает и записывает.</span></li><li class="proc"><span class="rights">права пользователя</span><b>Окно</b><span>Показывает находку, объясняет её и предлагает действие: карантин, возврат, завершение процесса.</span></li><li class="proc"><span class="rights">после запроса Windows</span><b>Короткий процесс с правами администратора</b><span>Делает то немногое, что требует прав администратора. Запускается только после запроса Windows. Ослабить защиту без этого запроса нельзя.</span></li></ol><figcaption>Схема: служба записывает находки, окно показывает их и действует с правами пользователя, а действия, которым нужны права администратора, выполняет короткий отдельный процесс после запроса Windows.</figcaption></figure>
+<h2>Путь находки</h2>
+<p>Дешёвые проверки идут первыми. Дорогие, включая модель, подключаются только там, где они нужны.</p>
+<ol class="flow"><li><b>Датчик</b><span>Служба замечает событие: новый файл, запуск программы, скрипт PowerShell, запись в автозагрузке.</span></li><li><b>Дешёвые проверки</b><span>Исключения; хэши известных угроз; подпись и расположение файла; правила; YARA.</span></li><li><b>Журнал</b><span>Результат записывается в журнал. Это делает служба.</span></li><li><b>Окно</b><span>Находка появляется в окне с понятным описанием и кнопками действий.</span></li><li><b>Объяснение модели (по желанию)</b><span>Если вы включили разбор находок моделью, она получает выжимку и отвечает текстом. Подробности — на странице <a href="/ru/privacy/">«Данные»</a>.</span></li><li><b>Решение человека</b><span>Вы выбираете: карантин, оставить, вернуть из карантина. Без вашего решения ничего не удаляется.</span></li></ol>
+<h2>Три правила, которые не меняются</h2>
+<div class="grid3"><div class="tile"><h3>Ничего не удаляется без вас</h3><p>Автоматика делает только обратимое: карантин. Удалить файл насовсем может только человек.</p></div><div class="tile"><h3>У модели нет рук</h3><p>ИИ читает выжимку находки и отвечает текстом. Действует обычный код по своим правилам. Модель может поднять тревогу, но не может её снять.</p></div><div class="tile"><h3>Данные остаются у вас</h3><p>Программа ничего не отправляет наружу без вашего разрешения. Разбор находки моделью включается и выключается вами.</p></div></div>
+<h2>Чего программа намеренно не делает</h2>
+<ul class="plain warn"><li><b>Не заменяет Защитник Windows.</b> Она работает рядом с ним как второй слой.</li><li><b>Ничего не удаляет сама.</b> Автоматика отправляет файл в карантин, откуда его можно вернуть. Удалить насовсем может только человек.</li><li><b>Пока не блокирует до запуска.</b> Файл проверяется сразу после появления или запуска, а не до него.</li><li><b>Пока не следит за сетью.</b> Слежение за сетью в реальном времени в планах следующей версии.</li></ul>
+<p>Подробное описание — в <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/docs/PRODUCT.md">документации проекта</a> на GitHub.</p>
+</article>
+</main>
+
+<footer>
+  <span>© 2026 AI Antivirus Team</span>
+  <a href="/ru/download/">Скачать</a><a href="/ru/how-it-works/">Как устроено</a><a href="/ru/privacy/">Данные</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/LICENSE">Лицензия GPL-3.0</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus">Исходный код</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/CODE_SIGNING_POLICY.md">Политика подписи</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/issues">Сообщить об ошибке</a>
+  <span class="foot-note">AI Antivirus — независимый открытый проект. Он не связан с Microsoft и не заменяет Защитник Windows.</span>
+</footer>
+</div>
+<script src="/assets/site.js"></script>
+</body>
+</html>

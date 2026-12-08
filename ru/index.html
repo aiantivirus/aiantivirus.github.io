@@ -13,16 +13,19 @@
 <meta property="og:description" content="Домашний антивирус с ИИ для Windows 10 и 11. На каждую находку отвечает простыми словами: что произошло, насколько это плохо и что сделать.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aiantivirus.pages.dev/ru/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="AI Antivirus">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">К содержимому</a>
 <div class="wrap">
 <header class="top">
   <a class="brand" href="/ru/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#101b33" stroke="#24365a" stroke-width="2"/><path d="M32 11l18 7v15c0 10.5-7.6 17.6-18 21-10.4-3.4-18-10.5-18-21V18z" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 32l6 6 11-12" fill="none" stroke="#3ecf8e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI Antivirus</span></a>
   <nav aria-label="Разделы">
-    <a class="hide-s" href="#how">Как устроено</a>
-    <a class="hide-s" href="#privacy">Данные</a>
+    <a href="/ru/download/">Скачать</a><a href="/ru/how-it-works/">Как устроено</a><a href="/ru/privacy/">Данные</a>
     <a class="hide-s" href="https://github.com/aiantivirus/ai-antivirus">Исходный код</a>
     <span class="lang" role="group" aria-label="Language">
       <a href="/ru/" data-lang="ru" lang="ru" hreflang="ru" aria-current="true">Русский</a>
@@ -31,7 +34,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
 <div class="hero">
   <div>
     <span class="badge">Бета 0.2.17 · открытый исходный код</span>
@@ -39,9 +42,9 @@
     <p class="lead">Обычный антивирус говорит «опасно» или «не опасно». AI Antivirus отвечает на три вопроса: что произошло, насколько это плохо и что сделать. Простыми словами и с кнопкой под ответом.</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/aiantivirus/ai-antivirus">Исходный код на GitHub</a>
-      <a class="btn" href="#how">Как устроено</a>
+      <a class="btn" href="/ru/download/">Как получить программу</a>
     </div>
-    <p class="note">Установщика одним файлом пока нет: мы готовим подписанный выпуск. Сегодня программу можно собрать из исходников. Чтобы не пропустить выпуск, нажмите Watch → Releases в репозитории.</p>
+    <p class="note">Установщика одним файлом пока нет: мы готовим подписанный выпуск. Сегодня программу можно собрать из исходников. Чтобы не пропустить выпуск, нажмите Watch → Custom → Releases в репозитории.</p>
   </div>
   <div class="card" role="img" aria-label="Подозрительный файл в «Загрузках»: Браузер скачал программу, которая притворяется документом PDF: у файла двойное расширение. Риск 8 из 10. Так обычно прячут вредоносные программы. Файл не запускался. Отправить в карантин. Если это окажется ошибкой, файл вернётся на место одной кнопкой.">
     <div class="card-head"><span class="dot"></span><span class="card-title">Подозрительный файл в «Загрузках»</span></div>
@@ -61,20 +64,22 @@
 
 <section id="how">
   <h2>Как устроено</h2>
-  <p class="sub">Две программы с разными правами. Та, что видит всё, ничего не трогает. Та, что действует, работает с вашими правами и по вашему нажатию.</p>
+  <p class="sub">Три процесса с разными правами. Тот, что видит всё, ничего не трогает. Тот, что действует, работает с вашими правами и по вашему нажатию.</p>
   <div class="grid3"><div class="tile"><div class="num">1</div><h3>Служба наблюдает</h3><p>Работает от имени системы с загрузки компьютера. Видит новые файлы, запуски программ, скрипты PowerShell и новые записи автозагрузки. Только записывает.</p></div><div class="tile"><div class="num">2</div><h3>Окно показывает и действует</h3><p>Показывает находку, объясняет её и предлагает действие: карантин, возврат, завершение процесса. Всё с правами обычного пользователя.</p></div><div class="tile"><div class="num">3</div><h3>Windows подтверждает</h3><p>Всё, что требует прав администратора, делает короткий отдельный процесс после запроса Windows. Ослабить защиту без этого запроса нельзя.</p></div></div>
+  <p class="more"><a href="/ru/how-it-works/">Подробнее: как устроено</a></p>
 </section>
 
 <section>
   <h2>Что уже есть в бете</h2>
   <ul class="plain"><li><b>Слежение в реальном времени</b> — новые файлы, запуски программ, скрипты PowerShell, автозагрузка</li><li><b>Проверка файлов</b> — хэши известных угроз, подпись, правила и YARA</li><li><b>Карантин с возвратом</b> — и лечение записей автозагрузки, тоже обратимое</li><li><b>Разбор находки моделью</b> — по кнопке «Объяснить» или автоматически для подозрительного</li><li><b>Работа рядом с Защитником Windows</b> — второй слой, а не замена</li></ul>
-  <h2 style="margin-top:40px">Чего пока нет</h2>
+  <h2 class="gap">Чего пока нет</h2>
   <ul class="plain warn"><li><b>Установщика и подписи кода</b> — готовим; до этого сборка из исходников</li><li><b>Английского интерфейса</b> — программа пока на русском</li><li><b>Защиты до запуска</b> — файл проверяется сразу после появления или запуска, а не до него</li><li><b>Слежения за сетью в реальном времени</b> — в планах следующей версии</li></ul>
 </section>
 
 <section id="privacy">
   <h2>Что уходит с компьютера</h2>
   <p class="sub">По умолчанию — ничего. Если вы включаете разбор находок моделью, ей отправляется выжимка: путь к файлу, сработавшие правила и до 4000 знаков текста скрипта или командной строки. Сами файлы не отправляются. Можно подключить локальную модель, тогда наружу не уходит ничего.</p>
+  <p class="more"><a href="/ru/privacy/">Подробнее: данные</a></p>
 </section>
 
 <section id="build">
@@ -84,16 +89,18 @@
 cd ai-antivirus
 python -m unittest discover -s tests
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1</code></pre>
+  <p class="more"><a href="/ru/download/">Подробнее: скачать</a></p>
 </section>
 </main>
 
 <footer>
   <span>© 2026 AI Antivirus Team</span>
+  <a href="/ru/download/">Скачать</a><a href="/ru/how-it-works/">Как устроено</a><a href="/ru/privacy/">Данные</a>
   <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/LICENSE">Лицензия GPL-3.0</a>
   <a href="https://github.com/aiantivirus/ai-antivirus">Исходный код</a>
   <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/CODE_SIGNING_POLICY.md">Политика подписи</a>
   <a href="https://github.com/aiantivirus/ai-antivirus/issues">Сообщить об ошибке</a>
-  <span style="flex-basis:100%">AI Antivirus — независимый открытый проект. Он не связан с Microsoft и не заменяет Защитник Windows.</span>
+  <span class="foot-note">AI Antivirus — независимый открытый проект. Он не связан с Microsoft и не заменяет Защитник Windows.</span>
 </footer>
 </div>
 <script src="/assets/site.js"></script>

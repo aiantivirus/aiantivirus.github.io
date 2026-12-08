@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Скачать AI Antivirus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как получить AI Antivirus сегодня: сборка из исходников или выпуск на GitHub. Требования, проверка SHA-256 и предупреждение SmartScreen.">
+<link rel="canonical" href="https://aiantivirus.pages.dev/ru/download/">
+<link rel="alternate" hreflang="ru" href="https://aiantivirus.pages.dev/ru/download/">
+<link rel="alternate" hreflang="en" href="https://aiantivirus.pages.dev/en/download/">
+<link rel="alternate" hreflang="x-default" href="https://aiantivirus.pages.dev/en/download/">
+<meta property="og:title" content="Скачать AI Antivirus">
+<meta property="og:description" content="Как получить AI Antivirus сегодня: сборка из исходников или выпуск на GitHub. Требования, проверка SHA-256 и предупреждение SmartScreen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aiantivirus.pages.dev/ru/download/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="AI Antivirus">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/ru/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#101b33" stroke="#24365a" stroke-width="2"/><path d="M32 11l18 7v15c0 10.5-7.6 17.6-18 21-10.4-3.4-18-10.5-18-21V18z" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 32l6 6 11-12" fill="none" stroke="#3ecf8e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI Antivirus</span></a>
+  <nav aria-label="Разделы">
+    <a href="/ru/download/" aria-current="page">Скачать</a><a href="/ru/how-it-works/">Как устроено</a><a href="/ru/privacy/">Данные</a>
+    <a class="hide-s" href="https://github.com/aiantivirus/ai-antivirus">Исходный код</a>
+    <span class="lang" role="group" aria-label="Language">
+      <a href="/ru/download/" data-lang="ru" lang="ru" hreflang="ru" aria-current="true">Русский</a>
+      <a href="/en/download/" data-lang="en" lang="en" hreflang="en">English</a>
+    </span>
+  </nav>
+</header>
+
+<main id="main">
+<article class="prose"><h1>Скачать AI Antivirus</h1>
+<p class="lead">Установщика пока нет. Программа в бете, подписанный выпуск ещё готовится.</p>
+<h2>Как получить программу сейчас</h2><p>Есть два честных способа.</p>
+<h3>Способ 1. Собрать из исходников</h3><p>Нужны Windows 10 или 11 x64 и Python 3.12. Команды:</p>
+<pre><code>git clone https://github.com/aiantivirus/ai-antivirus.git
+cd ai-antivirus
+python -m unittest discover -s tests
+powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1</code></pre><p>Версии пакетов закреплены по хэшам. Подробности сборки — в репозитории.</p>
+<h3>Способ 2. Следить за выпусками на GitHub</h3><p>Когда появится подписанный установщик, он будет в разделе <a href="https://github.com/aiantivirus/ai-antivirus/releases">Releases</a>. Чтобы получить письмо, нажмите Watch → Custom → Releases в репозитории.</p>
+<h2>Системные требования</h2><ul class="plain"><li>Windows 10 или Windows 11, 64-битная (x64).</li><li>WebView2 Runtime. В Windows 11 он встроен. В Windows 10 его может не быть, тогда его нужно поставить.</li><li>Интерфейс программы пока только на русском. Английский в работе.</li></ul>
+<h2>О чём спросит установщик</h2><p>Когда установщик появится, он задаст немного вопросов:</p><ul class="plain"><li>Один запрос Windows на права администратора.</li><li>Установить ли WebView2, если его нет. Это по желанию.</li></ul>
+<h2>Как проверить скачанный файл</h2><p>У каждого выпуска будет указана сумма SHA-256. Проверьте её в PowerShell:</p><pre><code>Get-FileHash &lt;файл&gt; -Algorithm SHA256</code></pre><p>Сравните результат с суммой на этой странице или в описании выпуска на GitHub. Если не совпало, не запускайте файл и сообщите нам.</p>
+<h2>Предупреждение SmartScreen</h2><p class="callout">Пока файлы программы не подписаны, Windows SmartScreen покажет предупреждение «Windows защитила ваш компьютер». Так он реагирует на любой малоизвестный файл без цифровой подписи, это не значит, что файл заражён. Поэтому сначала проверьте SHA-256, а запускайте только файл, который скачали по ссылке с этой страницы или из репозитория проекта. Политика подписи описана <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/CODE_SIGNING_POLICY.md">в репозитории</a>.</p>
+</article>
+</main>
+
+<footer>
+  <span>© 2026 AI Antivirus Team</span>
+  <a href="/ru/download/">Скачать</a><a href="/ru/how-it-works/">Как устроено</a><a href="/ru/privacy/">Данные</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/LICENSE">Лицензия GPL-3.0</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus">Исходный код</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/CODE_SIGNING_POLICY.md">Политика подписи</a>
+  <a href="https://github.com/aiantivirus/ai-antivirus/issues">Сообщить об ошибке</a>
+  <span class="foot-note">AI Antivirus — независимый открытый проект. Он не связан с Microsoft и не заменяет Защитник Windows.</span>
+</footer>
+</div>
+<script src="/assets/site.js"></script>
+</body>
+</html>

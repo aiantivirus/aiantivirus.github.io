@@ -61,9 +61,49 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 pre { background: #070d1b; border: 1px solid var(--line); border-radius: var(--r-m); padding: 16px; overflow-x: auto; font: 13.5px/1.6 Consolas, "Cascadia Mono", monospace; color: #c9d5ea; margin: 16px 0 0; }
 footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 footer a { color: var(--muted); }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--accent-fill); color: #fff; padding: 8px 14px; border-radius: var(--r-m); z-index: 10; }
+.skip:focus { left: 8px; }
+.top nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-underline-offset: 6px; }
+.foot-note { flex-basis: 100%; }
+.gap { margin-top: 40px; }
+.more { margin: 24px 0 0; }
+code { font: 0.92em Consolas, "Cascadia Mono", monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.prose { max-width: 46em; padding: 32px 0 64px; }
+.prose h1 { font-size: clamp(30px, 4.5vw, 44px); margin-top: 0; }
+.prose h2 { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.prose h3 { margin-top: 28px; font-size: 19px; }
+.prose p, .prose li { max-width: 46em; }
+.prose .lead { max-width: none; }
+.callout { border: 1px solid var(--line); border-left: 4px solid var(--warn); background: var(--surface); border-radius: var(--r-m); padding: 14px 18px; }
+.release { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: 22px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0 0 8px; }
+.facts dt { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-text); }
+.facts dd { margin: 0; font-weight: 600; }
+.rel-file { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.rel-file h3 { margin: 0 0 4px; }
+.rel-file p { margin: 4px 0; }
+.kv span { color: var(--muted); font-size: 13px; }
+.hash { word-break: break-all; }
+.diagram { margin: 24px 0; }
+.procs, .flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.procs { grid-template-columns: repeat(3, 1fr); }
+.proc { position: relative; display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: 18px; color: var(--muted); font-size: 15px; }
+.proc b { color: var(--text); font-size: 17px; }
+.proc .rights { align-self: flex-start; font-size: 12.5px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--accent-text); }
+.proc:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -14px; width: 12px; height: 12px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: translateY(-50%) rotate(45deg); }
+.diagram figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.flow { counter-reset: step; }
+.flow li { counter-increment: step; position: relative; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); padding: 12px 16px 12px 56px; color: var(--muted); }
+.flow li::before { content: counter(step); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--surface-2); color: var(--accent-text); font-weight: 700; }
+.flow b { color: var(--text); }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 32px 0 48px; gap: 32px; }
   .grid3 { grid-template-columns: 1fr; }
   .top nav .hide-s { display: none; }
+  .top { flex-wrap: wrap; }
+  .top nav { gap: 14px; flex-wrap: wrap; }
+  .procs { grid-template-columns: 1fr; }
+  .proc:not(:last-child)::after { top: auto; bottom: -14px; right: 50%; transform: translateX(50%) rotate(135deg); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
