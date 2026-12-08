@@ -350,7 +350,7 @@ PRIVACY = {
             ("h2", "Часть 2. Программа"),
             ("ul", [
                 "По умолчанию программа ничего не отправляет с компьютера.",
-                "Базы хэшей и правил она скачивает из открытых источников. Их список — в [документации](" + PRODUCT_DOC + ").",
+                "Базы хэшей и правил она скачивает из двух открытых источников: MalwareBazaar (abuse.ch) и YARA Forge на GitHub. При загрузке эти серверы видят ваш IP-адрес, как любой сайт.",
                 "Если вы включите разбор находок моделью, поставщику модели, которого вы настроили, уходит выжимка находки: путь к файлу, сработавшие правила и до 4000 знаков текста скрипта или командной строки.",
                 "Сами файлы не отправляются никогда.",
                 "Можно подключить локальную модель. Тогда с компьютера не уходит ничего.",
@@ -376,7 +376,7 @@ PRIVACY = {
             ("h2", "Part 2. The program"),
             ("ul", [
                 "By default the program sends nothing off your computer.",
-                "It downloads hash and rule bases from public sources. The list is in the [documentation](" + PRODUCT_DOC + ").",
+                "It downloads hash and rule bases from two public sources: MalwareBazaar (abuse.ch) and YARA Forge on GitHub. During a download those servers see your IP address, like any website.",
                 "If you turn on AI analysis of findings, a digest of a finding goes to the model provider you configured: the file path, the rules that fired and up to 4000 characters of a script or command line.",
                 "Files themselves are never uploaded.",
                 "You can use a local model. Then nothing leaves the computer.",
