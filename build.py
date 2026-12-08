@@ -3,7 +3,7 @@ import html
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-SITE = "https://aiantivirus.github.io"
+SITE = "https://aiantivirus.pages.dev"
 REPO = "https://github.com/aiantivirus/ai-antivirus"
 VERSION = "0.2.17"
 
