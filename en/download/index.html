@@ -36,7 +36,9 @@
 
 <main id="main">
 <article class="prose"><h1>Download AI Antivirus</h1>
-<p class="lead">There is no installer yet. The program is in beta, and a signed release is still being prepared.</p>
+<p class="lead">Beta version 0.3.0 is available. It is a beta: read what the program cannot do yet on the <a href="/en/how-it-works/">How it works</a> page.</p>
+<h2>Latest release</h2>
+<div class="release"><dl class="facts"><div><dt>Version</dt><dd>0.3.0</dd></div><div><dt>Date</dt><dd>2026-12-08</dd></div><div><dt>Signature</dt><dd>1cb70848cfd24113f81da19fd53540bea33405a7451d3b716326a5307f192142b69f42baf2d870ffa9df878a86e098a2240998f6947a9d9787d2e9dc0e4925ce</dd></div></dl><div class="rel-file"><h3>Installer (31.6 MB)</h3><p><a href="https://github.com/aiantivirus/ai-antivirus/releases/download/v0.3.0/AIAntivirusSetup-0.3.0.exe">Download</a></p><p class="kv"><span>SHA-256</span> <code class="hash">856221a6a83beb21e494921dd9307c59ac5e11684b984fb6f89afb0aad16ab51</code></p></div><div class="rel-file"><h3>Archive (35.3 MB)</h3><p><a href="https://github.com/aiantivirus/ai-antivirus/releases/download/v0.3.0/ai-antivirus-0.3.0-bundle.zip">Download</a></p><p class="kv"><span>SHA-256</span> <code class="hash">69df85ceec96c2c25c3bad55b11c811e8e71c43d713715ce65c40105681d7d2c</code></p></div><p class="rel-notes"><b>What is new.</b> English interface, one-file installer, signed program updates.</p></div>
 <h2>How to get the program today</h2><p>There are two honest ways.</p>
 <h3>Way 1. Build from source</h3><p>You need Windows 10 or 11 x64 and Python 3.12. Commands:</p>
 <pre><code>git clone https://github.com/aiantivirus/ai-antivirus.git
@@ -44,7 +46,7 @@ cd ai-antivirus
 python -m unittest discover -s tests
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1</code></pre><p>Package versions are pinned by hash. Build details are in the repository.</p>
 <h3>Way 2. Watch GitHub releases</h3><p>When a signed installer appears, it will be in <a href="https://github.com/aiantivirus/ai-antivirus/releases">Releases</a>. To get an email, click Watch → Custom → Releases in the repository.</p>
-<h2>System requirements</h2><ul class="plain"><li>Windows 10 or Windows 11, 64-bit (x64).</li><li>WebView2 Runtime. Windows 11 has it built in. Windows 10 may not have it, and then it has to be installed.</li><li>The program&#x27;s own interface is Russian-only for now. English is in progress.</li></ul>
+<h2>System requirements</h2><ul class="plain"><li>Windows 10 or Windows 11, 64-bit (x64).</li><li>WebView2 Runtime. Windows 11 has it built in. Windows 10 may not have it, and then it has to be installed.</li><li>The program&#x27;s interface is available in Russian and English. Finding reasons produced by the engine are still in Russian.</li></ul>
 <h2>What the installer will ask</h2><p>When the installer exists, it will ask for very little:</p><ul class="plain"><li>One Windows prompt for administrator rights.</li><li>Whether to install WebView2 if it is missing. This is optional.</li></ul>
 <h2>How to verify a download</h2><p>Every release will list its SHA-256 sum. Check the file in PowerShell:</p><pre><code>Get-FileHash &lt;file&gt; -Algorithm SHA256</code></pre><p>Compare the result with the sum on this page or in the release description on GitHub. If they differ, do not run the file, and tell us.</p>
 <h2>The SmartScreen warning</h2><p class="callout">While the program files are not signed, Windows SmartScreen will show a “Windows protected your PC” warning. It does this for any little-known file without a digital signature. It does not mean the file is infected. So check the SHA-256 first, and run only a file you downloaded from a link on this page or from the project repository. The signing policy is described <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/CODE_SIGNING_POLICY.md">in the repository</a>.</p>

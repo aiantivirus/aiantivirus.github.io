@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SITE = "https://aiantivirus.pages.dev"
 REPO = "https://github.com/aiantivirus/ai-antivirus"
-VERSION = "0.2.17"
+VERSION = "0.3.0"
 LANGS = ("ru", "en")
 PAGE_ORDER = ("", "download", "how-it-works", "privacy")  # "" is the home page
 
@@ -75,7 +75,7 @@ HOME = {
         "h1": "Антивирус, который объясняет",
         "lead": "Обычный антивирус говорит «опасно» или «не опасно». AI Antivirus отвечает на три вопроса: что произошло, насколько это плохо и что сделать. Простыми словами и с кнопкой под ответом.",
         "cta_main": "Исходный код на GitHub", "cta_second": "Как получить программу",
-        "note": "Установщика одним файлом пока нет: мы готовим подписанный выпуск. Сегодня программу можно собрать из исходников. Чтобы не пропустить выпуск, нажмите Watch → Custom → Releases в репозитории.",
+        "note": "Установщик одним файлом — на странице «Скачать». Файлы пока не подписаны сертификатом, поэтому Windows покажет предупреждение; сверить файл можно по контрольной сумме.",
         "card_title": "Подозрительный файл в «Загрузках»",
         "card_path": r"C:\Users\you\Downloads\invoice_2026.pdf.exe",
         "q1": "Что произошло", "a1": "Браузер скачал программу, которая притворяется документом PDF: у файла двойное расширение.",
@@ -96,8 +96,7 @@ HOME = {
         ],
         "not_h": "Чего пока нет",
         "not": [
-            ("Установщика и подписи кода", "готовим; до этого сборка из исходников"),
-            ("Английского интерфейса", "программа пока на русском"),
+            ("Подписи кода", "готовим; до этого Windows предупреждает о файле"),
             ("Защиты до запуска", "файл проверяется сразу после появления или запуска, а не до него"),
             ("Слежения за сетью в реальном времени", "в планах следующей версии"),
         ],
@@ -113,7 +112,7 @@ HOME = {
         "h1": "The antivirus that explains",
         "lead": "A regular antivirus says “dangerous” or “not dangerous”. AI Antivirus answers three questions: what happened, how bad it is, and what to do. In plain words, with a button under the answer.",
         "cta_main": "Source code on GitHub", "cta_second": "How to get the program",
-        "note": "There is no one-file installer yet: a signed release is in the works. Today you can build the program from source. To catch the release, click Watch → Custom → Releases in the repository.",
+        "note": "The one-file installer is on the Download page. The files are not code-signed yet, so Windows will show a warning; you can verify the file by its checksum.",
         "card_title": "Suspicious file in Downloads",
         "card_path": r"C:\Users\you\Downloads\invoice_2026.pdf.exe",
         "q1": "What happened", "a1": "Your browser downloaded a program that pretends to be a PDF document: the file has a double extension.",
@@ -134,8 +133,7 @@ HOME = {
         ],
         "not_h": "What is not there yet",
         "not": [
-            ("An installer and code signing", "in progress; until then, build from source"),
-            ("An English interface", "the program itself is in Russian for now"),
+            ("Code signing", "in progress; until then Windows warns about the file"),
             ("Blocking before launch", "a file is checked right after it appears or starts, not before"),
             ("Real-time network watching", "planned for the next version"),
         ],
@@ -409,7 +407,7 @@ DL = {
         "req": [
             "Windows 10 или Windows 11, 64-битная (x64).",
             "WebView2 Runtime. В Windows 11 он встроен. В Windows 10 его может не быть, тогда его нужно поставить.",
-            "Интерфейс программы пока только на русском. Английский в работе.",
+            "Интерфейс программы — на русском и английском. Причины находок от движка пока только на русском.",
         ],
         "ask_h": "О чём спросит установщик",
         "ask_p": "Когда установщик появится, он задаст немного вопросов:",
@@ -443,7 +441,7 @@ DL = {
         "req": [
             "Windows 10 or Windows 11, 64-bit (x64).",
             "WebView2 Runtime. Windows 11 has it built in. Windows 10 may not have it, and then it has to be installed.",
-            "The program's own interface is Russian-only for now. English is in progress.",
+            "The program's interface is available in Russian and English. Finding reasons produced by the engine are still in Russian.",
         ],
         "ask_h": "What the installer will ask",
         "ask_p": "When the installer exists, it will ask for very little:",

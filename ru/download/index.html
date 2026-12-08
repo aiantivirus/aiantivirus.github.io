@@ -36,7 +36,9 @@
 
 <main id="main">
 <article class="prose"><h1>Скачать AI Antivirus</h1>
-<p class="lead">Установщика пока нет. Программа в бете, подписанный выпуск ещё готовится.</p>
+<p class="lead">Доступна бета-версия 0.3.0. Это бета: прочитайте, что программа пока не умеет, на странице <a href="/ru/how-it-works/">«Как устроено»</a>.</p>
+<h2>Последний выпуск</h2>
+<div class="release"><dl class="facts"><div><dt>Версия</dt><dd>0.3.0</dd></div><div><dt>Дата</dt><dd>2026-12-08</dd></div><div><dt>Подпись</dt><dd>1cb70848cfd24113f81da19fd53540bea33405a7451d3b716326a5307f192142b69f42baf2d870ffa9df878a86e098a2240998f6947a9d9787d2e9dc0e4925ce</dd></div></dl><div class="rel-file"><h3>Установщик (31.6 MB)</h3><p><a href="https://github.com/aiantivirus/ai-antivirus/releases/download/v0.3.0/AIAntivirusSetup-0.3.0.exe">Скачать</a></p><p class="kv"><span>SHA-256</span> <code class="hash">856221a6a83beb21e494921dd9307c59ac5e11684b984fb6f89afb0aad16ab51</code></p></div><div class="rel-file"><h3>Архив (35.3 MB)</h3><p><a href="https://github.com/aiantivirus/ai-antivirus/releases/download/v0.3.0/ai-antivirus-0.3.0-bundle.zip">Скачать</a></p><p class="kv"><span>SHA-256</span> <code class="hash">69df85ceec96c2c25c3bad55b11c811e8e71c43d713715ce65c40105681d7d2c</code></p></div><p class="rel-notes"><b>Что нового.</b> Английский интерфейс, установщик одним файлом, подписанные обновления программы.</p></div>
 <h2>Как получить программу сейчас</h2><p>Есть два честных способа.</p>
 <h3>Способ 1. Собрать из исходников</h3><p>Нужны Windows 10 или 11 x64 и Python 3.12. Команды:</p>
 <pre><code>git clone https://github.com/aiantivirus/ai-antivirus.git
@@ -44,7 +46,7 @@ cd ai-antivirus
 python -m unittest discover -s tests
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1</code></pre><p>Версии пакетов закреплены по хэшам. Подробности сборки — в репозитории.</p>
 <h3>Способ 2. Следить за выпусками на GitHub</h3><p>Когда появится подписанный установщик, он будет в разделе <a href="https://github.com/aiantivirus/ai-antivirus/releases">Releases</a>. Чтобы получить письмо, нажмите Watch → Custom → Releases в репозитории.</p>
-<h2>Системные требования</h2><ul class="plain"><li>Windows 10 или Windows 11, 64-битная (x64).</li><li>WebView2 Runtime. В Windows 11 он встроен. В Windows 10 его может не быть, тогда его нужно поставить.</li><li>Интерфейс программы пока только на русском. Английский в работе.</li></ul>
+<h2>Системные требования</h2><ul class="plain"><li>Windows 10 или Windows 11, 64-битная (x64).</li><li>WebView2 Runtime. В Windows 11 он встроен. В Windows 10 его может не быть, тогда его нужно поставить.</li><li>Интерфейс программы — на русском и английском. Причины находок от движка пока только на русском.</li></ul>
 <h2>О чём спросит установщик</h2><p>Когда установщик появится, он задаст немного вопросов:</p><ul class="plain"><li>Один запрос Windows на права администратора.</li><li>Установить ли WebView2, если его нет. Это по желанию.</li></ul>
 <h2>Как проверить скачанный файл</h2><p>У каждого выпуска будет указана сумма SHA-256. Проверьте её в PowerShell:</p><pre><code>Get-FileHash &lt;файл&gt; -Algorithm SHA256</code></pre><p>Сравните результат с суммой на этой странице или в описании выпуска на GitHub. Если не совпало, не запускайте файл и сообщите нам.</p>
 <h2>Предупреждение SmartScreen</h2><p class="callout">Пока файлы программы не подписаны, Windows SmartScreen покажет предупреждение «Windows защитила ваш компьютер». Так он реагирует на любой малоизвестный файл без цифровой подписи, это не значит, что файл заражён. Поэтому сначала проверьте SHA-256, а запускайте только файл, который скачали по ссылке с этой страницы или из репозитория проекта. Политика подписи описана <a href="https://github.com/aiantivirus/ai-antivirus/blob/main/CODE_SIGNING_POLICY.md">в репозитории</a>.</p>

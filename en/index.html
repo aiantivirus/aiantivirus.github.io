@@ -37,14 +37,14 @@
 <main id="main">
 <div class="hero">
   <div>
-    <span class="badge">Beta 0.2.17 · open source</span>
+    <span class="badge">Beta 0.3.0 · open source</span>
     <h1>The antivirus that explains</h1>
     <p class="lead">A regular antivirus says “dangerous” or “not dangerous”. AI Antivirus answers three questions: what happened, how bad it is, and what to do. In plain words, with a button under the answer.</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/aiantivirus/ai-antivirus">Source code on GitHub</a>
       <a class="btn" href="/en/download/">How to get the program</a>
     </div>
-    <p class="note">There is no one-file installer yet: a signed release is in the works. Today you can build the program from source. To catch the release, click Watch → Custom → Releases in the repository.</p>
+    <p class="note">The one-file installer is on the Download page. The files are not code-signed yet, so Windows will show a warning; you can verify the file by its checksum.</p>
   </div>
   <div class="card" role="img" aria-label="Suspicious file in Downloads: Your browser downloaded a program that pretends to be a PDF document: the file has a double extension. Risk 8 of 10. This is a common way to hide malware. The file has not been run. Move it to quarantine. If that turns out to be a mistake, one button puts the file back.">
     <div class="card-head"><span class="dot"></span><span class="card-title">Suspicious file in Downloads</span></div>
@@ -73,7 +73,7 @@
   <h2>What the beta already does</h2>
   <ul class="plain"><li><b>Real-time watching</b> — new files, program starts, PowerShell scripts, autoruns</li><li><b>File checks</b> — known-threat hashes, signatures, rules and YARA</li><li><b>Quarantine with restore</b> — and autorun repair, also reversible</li><li><b>AI analysis of a finding</b> — on the Explain button, or automatically for suspicious items</li><li><b>Works next to Microsoft Defender</b> — a second layer, not a replacement</li></ul>
   <h2 class="gap">What is not there yet</h2>
-  <ul class="plain warn"><li><b>An installer and code signing</b> — in progress; until then, build from source</li><li><b>An English interface</b> — the program itself is in Russian for now</li><li><b>Blocking before launch</b> — a file is checked right after it appears or starts, not before</li><li><b>Real-time network watching</b> — planned for the next version</li></ul>
+  <ul class="plain warn"><li><b>Code signing</b> — in progress; until then Windows warns about the file</li><li><b>Blocking before launch</b> — a file is checked right after it appears or starts, not before</li><li><b>Real-time network watching</b> — planned for the next version</li></ul>
 </section>
 
 <section id="privacy">

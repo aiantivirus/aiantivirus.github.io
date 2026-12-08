@@ -1,0 +1,25 @@
+{
+ "version": "0.3.0",
+ "channel": "stable",
+ "published": "2026-12-08T01:20:00Z",
+ "min_from": "0.2.17",
+ "bundle": {
+  "urls": [
+   "https://github.com/aiantivirus/ai-antivirus/releases/download/v0.3.0/ai-antivirus-0.3.0-bundle.zip"
+  ],
+  "sha256": "69df85ceec96c2c25c3bad55b11c811e8e71c43d713715ce65c40105681d7d2c",
+  "size": 37061551
+ },
+ "setup": {
+  "urls": [
+   "https://github.com/aiantivirus/ai-antivirus/releases/download/v0.3.0/AIAntivirusSetup-0.3.0.exe"
+  ],
+  "sha256": "856221a6a83beb21e494921dd9307c59ac5e11684b984fb6f89afb0aad16ab51",
+  "size": 33133113
+ },
+ "notes": {
+  "ru": "Английский интерфейс, установщик одним файлом, подписанные обновления программы.",
+  "en": "English interface, one-file installer, signed program updates."
+ },
+ "sig": "1cb70848cfd24113f81da19fd53540bea33405a7451d3b716326a5307f192142b69f42baf2d870ffa9df878a86e098a2240998f6947a9d9787d2e9dc0e4925ce"
+}
